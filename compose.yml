@@ -1,0 +1,20 @@
+
+services:
+  balancer:
+    image: balancer
+    build:
+      context: ./balancer
+      dockerfile: Dockerfile 
+    ports:
+      - "8080:8080"
+    
+    
+  server1:
+    image: server
+    build:
+      context: ./dummy_server
+      dockerfile: Dockerfile
+    command: ["8080", "2"] 
+    ports:
+      - "8081:8080"
+    

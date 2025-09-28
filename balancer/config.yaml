@@ -1,0 +1,8 @@
+method: "LeastQueue"
+servers:
+  - id: 0
+    weight: 1
+    url: "http://server1:8081/"
+  - id: 1
+    weight: 10
+    url: "http://server1:8081/"
