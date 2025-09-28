@@ -1,93 +1,175 @@
-# distribuidos-trabalho1
+# Sistema de Balanceador de Carga - MC714 Trabajo 1
 
+## 📋 Descripción
 
+Sistema distribuido con balanceador de carga implementado con:
+- **Balanceador**: Rust con Actix-web
+- **Servidores**: Python con Flask y monitoreo de CPU
+- **Cliente**: Python con SimPy para generación de tráfico
+- **Análisis**: Pandas y Matplotlib para métricas
 
-## Getting started
+## 🚀 Características
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- **3 Políticas de balanceo**: Random, Round Robin, Least Queue
+- **Control de CPU**: Servidores rechazan requests cuando CPU > 85%
+- **Tipos de requests**: CPU-intensive, IO-intensive, Mixed
+- **Logs estructurados**: JSON one-line para análisis
+- **Docker**: Contenedores con límites de recursos
+- **Análisis automático**: Métricas de throughput, latencia, utilización
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 📁 Estructura del Proyecto
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.ic.unicamp.br/ra298813/distribuidos-trabalho1.git
-git branch -M main
-git push -uf origin main
+distribuidos-trabalho1/
+├── balancer/          # Balanceador en Rust
+├── server/            # Servidores Python
+├── client/            # Cliente generador de carga
+├── analysis/          # Scripts de análisis
+├── logs/              # Logs JSON (generados)
+├── results/           # Resultados de experimentos (generados)
+├── reports/           # Visualizaciones (generadas)
+├── compose.yml # Orquestación de contenedores
+├── config.yaml        # Configuración global
+├── run_experiment.sh  # Script para un experimento
+└── run_all_experiments.sh # Script para todos los experimentos
 ```
 
-## Integrate with your tools
+## 🛠️ Instalación
 
-- [ ] [Set up project integrations](https://gitlab.ic.unicamp.br/ra298813/distribuidos-trabalho1/-/settings/integrations)
+### Requisitos
+- Docker y Docker Compose
+- Python 3.10+
+- Rust (solo si se modifica el balanceador)
 
-## Collaborate with your team
+### Setup
+```bash
+# Instalar dependencias Python (para análisis local)
+pip install -r requirements.txt
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+# Construir imágenes Docker
+docker-compose build
+```
 
-## Test and Deploy
+## 🎯 Uso
 
-Use the built-in continuous integration in GitLab.
+### Ejecutar un experimento específico
+```bash
+# Sintaxis: ./run_experiment.sh [POLICY] [LOAD] [DURATION]
+# POLICY: Random, RoundRobin, LeastQueue
+# LOAD: low, medium, high
+# DURATION: segundos
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+# Ejemplos:
+./run_experiment.sh RoundRobin medium 60
+./run_experiment.sh LeastQueue high 120
+./run_experiment.sh Random low 30
+```
 
-***
+### Ejecutar todos los experimentos
+```bash
+# Ejecuta todas las combinaciones (3 políticas x 3 cargas)
+./run_all_experiments.sh 60  # 60 segundos cada experimento
+```
 
-# Editing this README
+### Análisis manual de resultados
+```bash
+# Analizar un experimento específico
+python analysis/metrics.py --input results/RoundRobin_medium --output reports/
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# Generar visualizaciones comparativas
+python analysis/visualizations.py --results results --output reports
+```
 
-## Suggestions for a good README
+## 📊 Métricas Generadas
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### Métricas del Sistema
+- **Throughput**: Requests procesadas por segundo
+- **Latencia**: Promedio, P50, P95, P99
+- **Tasa de éxito/rechazo**: Porcentaje de requests exitosas
 
-## Name
-Choose a self-explaining name for your project.
+### Métricas por Servidor
+- **Distribución de carga**: Requests por servidor
+- **CPU**: Uso promedio y máximo
+- **Tiempo de procesamiento**: Promedio por tipo de request
+- **Rechazos**: Por CPU alta o cola llena
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Visualizaciones
+- Comparación de throughput entre políticas
+- Distribución de latencias
+- Balance de carga entre servidores
+- Tasas de rechazo
+- Uso de CPU
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 🔧 Configuración
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Editar `config.yaml` para ajustar:
+- Tasa de llegada de requests
+- Distribución de tipos de request
+- Límites de CPU y cola
+- Duración de simulación
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+## 📝 Logs
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Los logs se guardan en formato JSON one-line en:
+- `logs/client_input/`: Requests enviadas
+- `logs/client_output/`: Respuestas recibidas
+- `logs/server_input/`: Requests recibidas por servidores
+- `logs/server_output/`: Requests completadas
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Formato de log:
+```json
+{
+  "request_id": "uuid",
+  "server_id": 1,
+  "request_type": "cpu_intensive",
+  "timestamp": "2025-09-28T10:00:00Z",
+  "event": "received",
+  "cpu_usage": 75.3,
+  "queue_length": 5
+}
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## 🐳 Docker
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### Límites de recursos por contenedor
+- **Servidores**: 1 CPU, 1GB RAM
+- **Balanceador**: Sin límites específicos
+- **Cliente**: Sin límites específicos
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### Comandos útiles
+```bash
+# Ver logs en tiempo real
+docker-compose logs -f
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+# Estado de contenedores
+docker-compose ps
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+# Detener todo
+docker-compose down
 
-## License
-For open source projects, say how it is licensed.
+# Limpiar todo (incluyendo volúmenes)
+docker-compose down -v
+```
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 📈 Resultados Esperados
+
+### Carga Baja
+- Alta tasa de éxito (>95%)
+- Baja latencia (<1s)
+- CPU < 50%
+
+### Carga Media
+- Tasa de éxito moderada (80-95%)
+- Latencia media (1-3s)
+- CPU 50-75%
+
+### Carga Alta
+- Posibles rechazos por CPU
+- Latencia variable (>3s)
+- CPU cerca del límite (85%)
+
+## 🤝 Autores
+
+- Implementación del sistema distribuido
+- Basado en los requisitos de MC714 - Sistemas Distribuidos
+- UNICAMP - 2º Semestre 2025

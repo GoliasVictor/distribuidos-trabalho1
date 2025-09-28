@@ -1,0 +1,103 @@
+services:
+  balancer:
+    build: ./balancer
+    ports:
+      - "8080:8080"
+    networks:
+      - load-balancer-net
+    volumes:
+      - ./balancer/config.yaml:/config.yaml
+      - ./logs:/app/logs
+    depends_on:
+      - server1
+      - server2
+      - server3
+
+  server1:
+    build:
+      context: .
+      dockerfile: ./server/Dockerfile
+    environment:
+      - SERVER_ID=1
+      - CPU_THRESHOLD=85
+    networks:
+      - load-balancer-net
+    volumes:
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+    ports:
+      - "8081:8081"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  server2:
+    build:
+      context: .
+      dockerfile: ./server/Dockerfile
+    environment:
+      - SERVER_ID=2
+      - CPU_THRESHOLD=85
+    networks:
+      - load-balancer-net
+    volumes:
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+    ports:
+      - "8082:8082"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  server3:
+    build:
+      context: .
+      dockerfile: ./server/Dockerfile
+    environment:
+      - SERVER_ID=3
+      - CPU_THRESHOLD=85
+    networks:
+      - load-balancer-net
+    volumes:
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+    ports:
+      - "8083:8083"
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+
+  client:
+    build:
+      context: .
+      dockerfile: ./client/Dockerfile
+    environment:
+      - BALANCER_HOST=balancer
+    networks:
+      - load-balancer-net
+    volumes:
+      - ./logs:/app/logs
+      - ./config.yaml:/app/config.yaml
+    depends_on:
+      - balancer
+    profiles:
+      - client
+
+networks:
+  load-balancer-net:
+    driver: bridge

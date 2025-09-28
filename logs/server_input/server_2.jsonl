@@ -1,0 +1,11 @@
+{"request_id": "940cbf76-bff4-4e3f-82ce-d46d34146d1f", "server_id": 2, "request_type": "cpu_intensive", "timestamp": "2025-09-28T20:16:09.119329+00:00", "event": "received", "cpu_usage": 2.2, "queue_length": 1}
+{"request_id": "9cdb099e-0565-4c0e-ba1a-6804846d9d5c", "server_id": 2, "request_type": "io_intensive", "timestamp": "2025-09-28T20:16:09.119790+00:00", "event": "received", "cpu_usage": 2.2, "queue_length": 2}
+{"request_id": "630d5393-1bd2-403f-a55d-2fd14de9355b", "server_id": 2, "request_type": "mixed", "timestamp": "2025-09-28T20:16:09.120295+00:00", "event": "received", "cpu_usage": 2.2, "queue_length": 3}
+{"request_id": "c5efcf57-cd79-482a-92cc-1ade17849d3e", "server_id": 2, "request_type": "io_intensive", "timestamp": "2025-09-28T20:16:09.120696+00:00", "event": "received", "cpu_usage": 2.2, "queue_length": 4}
+{"request_id": "a92432dc-f4a2-436e-9861-80941ae112fd", "server_id": 2, "request_type": "mixed", "timestamp": "2025-09-28T20:16:09.121964+00:00", "event": "received", "cpu_usage": 2.2, "queue_length": 5}
+{"request_id": "3f1cc043-34f3-4ce2-a743-c36f69c3e72b", "server_id": 2, "request_type": "cpu_intensive", "timestamp": "2025-09-28T20:16:12.472138+00:00", "event": "received", "cpu_usage": 8.8, "queue_length": 6}
+{"request_id": "ec04e8dd-d8c2-45f9-9b3e-7f0d835eed7b", "server_id": 2, "request_type": "cpu_intensive", "timestamp": "2025-09-28T20:16:12.475793+00:00", "event": "received", "cpu_usage": 8.8, "queue_length": 7}
+{"request_id": "6877ef16-0a3d-4e4b-9475-b079c1ce33fd", "server_id": 2, "request_type": "io_intensive", "timestamp": "2025-09-28T20:16:12.476198+00:00", "event": "received", "cpu_usage": 8.8, "queue_length": 8}
+{"request_id": "f2d40e51-32ef-4545-972f-4279d4509c39", "server_id": 2, "request_type": "cpu_intensive", "timestamp": "2025-09-28T20:16:12.480026+00:00", "event": "received", "cpu_usage": 8.8, "queue_length": 9}
+{"request_id": "7c937920-f8be-4150-a044-91273d8a1f0e", "server_id": 2, "request_type": "cpu_intensive", "timestamp": "2025-09-28T20:16:12.480795+00:00", "event": "received", "cpu_usage": 8.8, "queue_length": 10}
+{"request_id": "14f00ba5-c688-49dd-bc19-03e0fa944a56", "server_id": 2, "request_type": "io_intensive", "timestamp": "2025-09-28T20:16:12.481188+00:00", "event": "received", "cpu_usage": 8.8, "queue_length": 11}

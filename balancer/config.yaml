@@ -1,0 +1,11 @@
+method: "RoundRobin"
+servers:
+  - id: 1
+    weight: 1
+    url: "http://server1:8081/"
+  - id: 2
+    weight: 1
+    url: "http://server2:8082/"
+  - id: 3
+    weight: 1
+    url: "http://server3:8083/"
